@@ -14,7 +14,9 @@ import {
   Stethoscope,
   BedDouble,
   ShieldAlert,
-  Microscope
+  Microscope,
+  Activity,
+  ClipboardList
 } from 'lucide-react';
 
 export default function App() {
@@ -233,25 +235,25 @@ export default function App() {
       />
 
       {/* Contenedor Principal */}
-      <main className="flex-1 flex flex-col p-10 overflow-y-auto relative">
+      <main className="flex-1 flex flex-col p-4 md:p-10 pb-28 md:pb-10 overflow-y-auto relative">
         
         {/* VISTA 1: SIMULADOR DE FLUJO */}
         {activeTab === 'simulator' && (
           <>
             <header className="flex justify-between items-center border-b border-slate-200 pb-6 mb-8 gap-4 flex-wrap">
               <div className="flex flex-col">
-                <h2 className="font-outfit text-2xl font-extrabold tracking-tight text-slate-900">
+                <h2 className="font-outfit text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">
                   Flujo Clínico: <span className="text-blue-600">{getCaseTitle()}</span>
                 </h2>
-                <p className="text-slate-500 text-xs mt-1">
+                <p className="text-slate-500 text-[11px] md:text-xs mt-1">
                   Visualiza y gestiona la trazabilidad del proceso clínico interactivo en tiempo real.
                 </p>
               </div>
 
               {/* Selector de Paciente y Constantes - ¡Integrado en la cabecera! */}
-              <div className="flex items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-2 md:gap-4 flex-wrap">
                 {/* Info Compacta de Mascota */}
-                <div className="flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-2 rounded-xl text-xs shadow-xs font-semibold text-slate-700">
+                <div className="hidden sm:flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-2 rounded-xl text-xs shadow-xs font-semibold text-slate-700">
                   <span className="text-slate-400">Mascota:</span>
                   <span className="text-slate-950 font-bold">{activePatient.name}</span>
                   <span className="text-slate-300">|</span>
@@ -590,6 +592,29 @@ export default function App() {
         onUpdatePatient={handlePatientUpdate}
         onStepChange={handleStepChange}
       />
+
+      {/* Barra de Navegación Inferior (Sólo Móvil) */}
+      <div className="flex md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-slate-200 z-40 justify-around items-center px-6 shadow-[0_-4px_12px_rgba(0,0,0,0.03)] font-body select-none">
+        <button
+          onClick={() => setActiveTab('simulator')}
+          className={`flex flex-col items-center justify-center gap-1 outline-none transition-colors duration-300 ${
+            activeTab === 'simulator' ? 'text-blue-600 font-bold' : 'text-slate-400 font-medium'
+          }`}
+        >
+          <Activity size={18} />
+          <span className="text-[9px] uppercase tracking-wider">Simulador</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('cases_list')}
+          className={`flex flex-col items-center justify-center gap-1 outline-none transition-colors duration-300 ${
+            activeTab === 'cases_list' ? 'text-blue-600 font-bold' : 'text-slate-400 font-medium'
+          }`}
+        >
+          <ClipboardList size={18} />
+          <span className="text-[9px] uppercase tracking-wider">Casos</span>
+        </button>
+      </div>
     </div>
   );
 }

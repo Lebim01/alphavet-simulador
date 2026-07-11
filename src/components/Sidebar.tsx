@@ -7,7 +7,7 @@ interface SidebarProps {
 
 export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
   return (
-    <aside className="w-64 bg-white border-r border-slate-200/80 flex flex-col p-6 gap-6 shadow-sm h-screen">
+    <aside className="hidden md:flex w-64 bg-white border-r border-slate-200/80 flex flex-col p-6 gap-6 shadow-sm h-screen shrink-0">
       {/* Brand Logotipo */}
       <div className="flex items-center gap-3 mb-4 select-none">
         <div className="bg-blue-500/10 p-2.5 rounded-xl border border-blue-500/20 text-blue-600">

@@ -347,7 +347,7 @@ export default function WorkflowCanvas({ activePatient, onNodeClick }: WorkflowC
       </div>
 
       {/* Leyenda de los estados */}
-      <div className="flex justify-center gap-6 border-t border-slate-200/80 pt-4 bg-slate-50/50 z-30">
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-slate-200/80 pt-4 bg-slate-50/50 z-30 px-4 text-center">
         <span className="text-xs text-slate-500 flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shadow-xs"></span> Completado
         </span>

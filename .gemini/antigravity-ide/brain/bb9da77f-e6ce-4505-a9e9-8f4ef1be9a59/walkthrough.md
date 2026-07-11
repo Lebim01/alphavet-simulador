@@ -18,8 +18,10 @@ El proyecto se estructuró utilizando un de diseño modular con **React**, **Typ
      - **Listado de Casos**: Panel general con todos los expedientes del hospital clínico.
 
 3. **Panel General de Control de Casos (`src/App.tsx`)**:
-   - **Casos Abiertos (En Proceso)**: Lista a las mascotas que se encuentran actualmente en tratamiento (`currentStep < 4`), mostrando su nombre, especie/raza, ID, la **fase activa exacta** en la que están con una animación intermitente en azul, y el motivo de ingreso. Cuenta con el botón **"Ver Flujo Clínico"** que precarga el paciente en el simulador y redirige la vista de inmediato.
+   - **Pantalla Inicial (Listado de Casos)**: Por defecto, la aplicación ahora inicia en la pestaña de **Listado de Casos** con el drawer de detalles cerrado, ofreciendo un panel general limpio y ordenado de bienvenida.
+   - **Casos Abiertos (En Proceso)**: Lista a las mascotas que se encuentran actualmente en tratamiento (`currentStep < 4`), mostrando su nombre, especie/raza, ID, la **fase activa exacta** en la que están con una animación intermitente en azul, y el motivo de ingreso. Cuenta con el botón **"Ver Flujo Clínico"** que precarga el paciente en el simulador y redirige la vista de inmediato con el drawer cerrado para no estorbar.
    - **Casos Cerrados (Altas Médicas)**: Lista a los pacientes dados de alta (`currentStep === 4`), mostrando su información histórica y diagnóstico final con una tarjeta en verde de "Caso Cerrado". Cuenta con el botón **"Ver Historial de Flujo"** para auditar el expediente completado.
+   - **Creación de Casos en Limpio desde Cero**: Se incorporó el botón **"+ Iniciar Caso Nuevo"** en la cabecera de la lista de casos y **"+ Nuevo Caso"** en el simulador. Al pulsarlo, el sistema genera de forma instantánea un nuevo paciente (`PAT-00X`) con datos vacíos predeterminados en paso 0 (Consulta), lo carga como paciente activo en el simulador en limpio, manteniendo el drawer cerrado por defecto para dejar interactuar libremente con el canvas.
 
 4. **Diagrama Autogenerativo, Bifurcado y Secuencial con React Flow (`src/components/WorkflowCanvas.tsx`)**:
    - **Estudios como Círculos Independientes**: En lugar de agrupar todo en un nodo de "Estudios", cada examen solicitado (ej: Hemograma, Bioquímica, Rx, Ecografía) se autogenera como **un círculo independiente en el canvas**.
@@ -31,11 +33,13 @@ El proyecto se estructuró utilizando un de diseño modular con **React**, **Typ
 
 5. **Drawer de Detalles Clínicos e Inputs en Vivo (`src/components/DetailDrawer.tsx`)**:
    - Un panel lateral translúcido que se desliza desde la derecha al hacer clic en cualquiera de los nodos clínicos.
+   - **Identificación Editable Completa (Consulta)**: Dentro del panel de *Consulta*, se añadió el bloque de **Ficha de Identificación del Paciente** que permite reescribir y registrar los datos de la mascota desde cero: *Nombre de la mascota*, *Especie* (desplegable Perro/Gato que cambia el avatar y el icono dinámicamente), *Raza*, *Edad*, *Peso* y *Propietario*.
    - **Carga de Archivos de Resultados (Demo de Subida)**: Al entrar a la ficha de cualquier estudio pendiente (círculo amarillo), se muestra una zona de carga interactiva (*Dropzone*).
      - Al hacer clic en la zona, puedes **seleccionar un archivo real** desde tu dispositivo.
      - Al cargar el archivo, se muestra una tarjeta clínica con el nombre real del archivo, tamaño y un botón para eliminarlo.
      - Además, **pre-completa automáticamente** el cuadro de reporte de texto con una interpretación diagnóstica realista según el estudio clínico para agilizar la prueba.
    - **Derivación Directa desde el Estudio**: Desde la ficha de subida de resultados de cualquier estudio, el veterinario tiene la posibilidad de **derivar directamente a Hospitalización y/o Cirugía** en base a los hallazgos. Al marcar estos checks dentro del estudio, los nuevos nodos de hospital/cirugía se dibujan en la columna 3 del canvas conectados a su estudio de origen.
+   - **Botón Directo de Dar de Alta (Hospitalización y Cirugía)**: Para flexibilizar la simulación, se implementó en **Hospitalización** (Fase 3) y **Cirugía** (Fase 4) un botón directo para **Dar de Alta al Paciente (Finalizar Caso)**. Si el paciente está hospitalizado y tiene cirugía programada, el drawer le mostrará la doble opción de: avanzar al quirófano (*Finalizar Hosp. e Iniciar Cirugía*) o dar de alta inmediata (*Dar de Alta Directa al Paciente*), finalizando el caso y moviéndolo en caliente a la lista de Casos Cerrados en verde.
 
 ---
 
@@ -50,10 +54,8 @@ La aplicación se ejecuta de manera fluida y responsiva.
    ```
 2. Abre [http://localhost:5173](http://localhost:5173) en tu navegador.
 3. Interactúa con las siguientes funcionalidades:
-   - **Listado de Casos**: Al ingresar a la web, ve a la pestaña "Listado de Casos". Verás los casos en Consulta en la sección de casos abiertos.
-   - **Seleccionar Paciente**: Pulsa el botón "Ver Flujo Clínico" en la tarjeta de Rocky o Max. La pestaña cambiará automáticamente a "Simulador Flujo" y cargará su caso.
-   - **Derivar a Estudios**: Abre el detalle de *Consulta* y marca **"Requerimiento de Estudios Clínicos"**.
-   - **Seleccionar Estudios Específicos**: Marca **"Hemograma completo"** y **"Radiografía (Rx) digital"**. Verás cómo aparecen dos círculos independientes de estudios en amarillo en la columna 2.
-   - **Subir Archivo de Resultados**: Haz clic en el círculo amarillo de **Hemograma completo**. Haz clic en la zona de subida (con icono de nube saltarina) y selecciona cualquier archivo o imagen. Verás aparecer la tarjeta del archivo en verde y un pre-llenado clínico en la caja de resultados. Pulsa **"Registrar y Completar Estudio"**. El círculo del canvas cambiará instantáneamente a verde.
-   - **Derivar desde el Estudio**: Haz clic en el círculo de **Radiografía (Rx) digital**, simula la subida y marca **"Derivar a Cirugía"** dentro de su panel. Mágicamente aparecerá el círculo de Cirugía en la **columna 3** (a la derecha) y verás cómo el conector nace **desde el círculo de Radiografía digital** (su origen real), no desde la consulta.
-   - **Completar y Dar de Alta**: Avanza el caso hasta darle el alta médica (Alta). Si vuelves a la pestaña "Listado de Casos", verás que la tarjeta del paciente se ha movido automáticamente a la sección inferior de **Casos Cerrados (Altas Médicas)** en color verde.
+   - **Pantalla Inicial**: La app abre en el "Listado de Casos".
+   - **Iniciar Caso Nuevo**: Haz clic en el botón superior azul **"+ Iniciar Caso Nuevo"**. Serás redirigido al simulador en limpio del `PAT-009` (con el drawer cerrado por defecto).
+   - **Llenar Datos**: Haz clic en el círculo **"1. Consulta"** del canvas. Verás la ficha de identificación vacía. Cambia el nombre a "Dante", especie a "Perro", escribe la raza y el propietario. Escribe el motivo, sintomatología y constantes.
+   - **Derivar a Estudios**: En la sección inferior, marca "Requerimiento de Estudios Clínicos" y selecciona "Radiografía (Rx) digital". Verás aparecer el círculo en amarillo.
+   - **Completar y Dar de Alta desde Hospitalización/Cirugía**: Sube el resultado de la radiografía y marca "Derivar a Hospitalización" dentro de la misma. Avanza el caso a la fase activa de Hospitalización. Abre el círculo de hospitalización y verás el botón verde **"Dar de Alta Directa al Paciente"**. Al pulsarlo, el caso se cerrará de inmediato y volverás a ver a "Dante" en el listado de casos en la sección inferior de **Casos Cerrados (Altas Médicas)**.
